@@ -2483,3 +2483,473 @@ form.contact-form button.pushbutton-wide:focus-visible {
 		margin-top: 0.5rem;
 	}
 }
+
+
+/* ==========================================================================
+   CampTix - Registration Information
+   ========================================================================== */
+
+/* Individual attendee card */
+
+#tix .tix-attendee-form {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin: 0 0 2rem;
+	padding: 1.5rem;
+	border: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 20%,
+		transparent
+	);
+	border-radius: 20px;
+	border-collapse: separate;
+	border-spacing: 0;
+	background-color: color-mix(
+		in srgb,
+		var(--wp--preset--color--base) 65%,
+		white
+	);
+	font-family: var(--wp--preset--font-family--atkinson-hyperlegible-next);
+	font-size: 1rem;
+}
+
+/* Attendee heading */
+
+#tix .tix-attendee-form th[colspan="2"] {
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: left;
+	padding: 0 0 1.25rem;
+	border: 0;
+	border-bottom: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 15%,
+		transparent
+	);
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+}
+
+/* Form rows */
+
+#tix .tix-attendee-form td {
+	padding: 0.75rem 0;
+	border: 0;
+	background: transparent;
+	vertical-align: top;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+/* Field labels */
+
+#tix .tix-attendee-form .tix-left {
+	box-sizing: border-box;
+	width: 40%;
+	padding-right: 1.5rem;
+	font-size: 1rem;
+	font-weight: 500;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+#tix .tix-attendee-form .tix-right {
+	box-sizing: border-box;
+	width: 60%;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+#tix .tix-attendee-form label {
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+/* Required fields */
+
+#tix .tix-required-star {
+	color: #b84123;
+	font-weight: 700;
+}
+
+/* Input fields */
+
+#tix .tix-attendee-form input[type="text"],
+#tix .tix-attendee-form input[type="email"],
+#tix .tix-attendee-form input[type="url"],
+#tix .tix-attendee-form input[type="tel"],
+#tix .tix-attendee-form input[type="number"],
+#tix .tix-attendee-form input[type="password"],
+#tix .tix-attendee-form select,
+#tix .tix-attendee-form textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 48px;
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 45%,
+		transparent
+	);
+	border-radius: 12px;
+	background-color: color-mix(
+		in srgb,
+		var(--wp--preset--color--base) 30%,
+		white
+	);
+	color: var(--wp--preset--color--contrast);
+	font-family: inherit;
+	font-size: 16px;
+	line-height: 1.5;
+	box-shadow: none;
+}
+
+/* Textareas */
+
+#tix .tix-attendee-form textarea {
+	min-height: 120px;
+	resize: vertical;
+}
+
+/* Radio buttons and checkboxes */
+
+#tix .tix-attendee-form input[type="radio"],
+#tix .tix-attendee-form input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+	margin-right: 0.5rem;
+	vertical-align: middle;
+	accent-color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+}
+
+/* Focus states */
+
+#tix .tix-attendee-form input:focus-visible,
+#tix .tix-attendee-form select:focus-visible,
+#tix .tix-attendee-form textarea:focus-visible {
+	outline: 2px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+/* Helper text */
+
+#tix .tix-attendee-form small,
+#tix .tix-attendee-form .tix-description {
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+/* CampTix buttons - all registration steps */
+
+#tix input[type="submit"],
+#tix button[type="submit"] {
+	appearance: none;
+	box-sizing: border-box;
+	display: inline-block;
+	min-height: 52px;
+	min-width: 180px;
+	padding: 0.875rem 2rem;
+	border: 0;
+	border-radius: 999px;
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.4;
+	cursor: pointer;
+}
+
+#tix input[type="submit"]:hover,
+#tix button[type="submit"]:hover {
+	background-color: var(--wp--preset--color--contrast);
+}
+
+#tix input[type="submit"]:focus-visible,
+#tix button[type="submit"]:focus-visible {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+/* ==========================================================================
+   CampTix - Responsive registration form
+   ========================================================================== */
+
+@media (max-width: 700px) {
+
+	#tix .tix-attendee-form,
+	#tix .tix-attendee-form tbody {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	#tix .tix-attendee-form {
+		padding: 1rem;
+		margin-bottom: 1.5rem;
+		border-radius: 16px;
+	}
+
+	#tix .tix-attendee-form tr {
+		display: block;
+		width: 100%;
+	}
+
+	#tix .tix-attendee-form th,
+	#tix .tix-attendee-form td {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	#tix .tix-attendee-form th[colspan="2"] {
+		font-size: 1.25rem;
+		padding-bottom: 1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	#tix .tix-attendee-form .tix-left {
+		width: 100%;
+		padding: 0.75rem 0 0.375rem;
+		font-weight: 600;
+	}
+
+	#tix .tix-attendee-form .tix-right {
+		width: 100%;
+		padding: 0 0 0.75rem;
+	}
+
+	#tix input[type="submit"],
+	#tix button[type="submit"] {
+		width: 100%;
+	}
+}
+
+
+/* ==========================================================================
+   CampTix - Payment methods
+   ========================================================================== */
+
+/* Payment section layout */
+
+#tix .tix-submit:has(.tix-payment-method) {
+	box-sizing: border-box;
+	float: none;
+	clear: both;
+	width: 100%;
+	max-width: 100%;
+	margin-top: 2rem;
+}
+
+/* Payment section card */
+
+#tix .tix-payment-method {
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	width: 100%;
+	padding: 1.5rem;
+	border: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 20%,
+		transparent
+	);
+	border-radius: 20px;
+	background-color: color-mix(
+		in srgb,
+		var(--wp--preset--color--base) 65%,
+		white
+	);
+}
+
+/* Payment method tabs */
+
+#tix .tix-payment-method .tix-payment-tab {
+	box-sizing: border-box;
+	float: none;
+	flex: 1 1 0;
+	min-height: 48px;
+	padding: 0.875rem 1rem;
+	border: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 25%,
+		transparent
+	);
+	border-radius: 12px;
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.4;
+	text-align: center;
+	text-transform: none;
+	letter-spacing: normal;
+	cursor: pointer;
+}
+
+/* Active payment tab */
+
+#tix .tix-payment-method .tix-payment-tab.tix-tab-selected {
+	padding: 0.875rem 1rem;
+	border: 1px solid var(--wp--preset--color--contrast);
+	background-color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+/* Payment tab hover */
+
+#tix .tix-payment-method .tix-payment-tab:not(.tix-tab-selected):hover {
+	background-color: var(--wp--preset--color--base);
+}
+
+/* Payment method container */
+
+#tix .tix-payment-method-container {
+	box-sizing: border-box;
+	float: none;
+	clear: both;
+	width: 100%;
+	max-width: 100%;
+	flex-basis: 100%;
+	padding: 1rem 0 0;
+	text-align: left;
+}
+
+/* Alternate payment methods */
+
+#tix .tix-alternate-payment-option {
+	float: none;
+	clear: both;
+	padding: 0.5rem 0;
+	text-align: left;
+}
+
+#tix .tix-submit .tix-alternate-payment-option label {
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--atkinson-hyperlegible-next);
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.5;
+	padding-left: 0.5rem;
+	cursor: pointer;
+}
+
+/* Payment method radio buttons */
+
+#tix input[type="radio"][name="tix_payment_method"] {
+	width: 20px;
+	height: 20px;
+	accent-color: var(--wp--preset--color--contrast);
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+/* Payment method fieldset */
+
+#tix .tix-payment-method-container fieldset {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 1rem;
+	border: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 25%,
+		transparent
+	);
+	border-radius: 12px;
+	background-color: color-mix(
+		in srgb,
+		var(--wp--preset--color--base) 30%,
+		white
+	);
+}
+
+/* Stripe wide container */
+
+#tix .tix-wide-tab {
+	box-sizing: border-box;
+	float: none;
+	width: 100%;
+	max-width: 100%;
+	text-align: left;
+}
+
+/* Checkout button */
+
+#tix .tix-submit .tix-checkout-button {
+	box-sizing: border-box;
+	min-height: 52px;
+	min-width: 180px;
+	padding: 0.875rem 2rem;
+	margin-top: 1.5rem;
+	border: 0;
+	border-radius: 999px;
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.4;
+	text-transform: none;
+	letter-spacing: normal;
+	cursor: pointer;
+}
+
+#tix .tix-submit .tix-checkout-button:hover {
+	background-color: var(--wp--preset--color--contrast);
+}
+
+/* Keyboard accessibility */
+
+#tix .tix-payment-tab:focus-visible,
+#tix .tix-checkout-button:focus-visible,
+#tix input[name="tix_payment_method"]:focus-visible {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+/* Mobile payment section */
+
+@media (max-width: 700px) {
+
+	#tix .tix-payment-method {
+		padding: 1rem;
+		border-radius: 16px;
+		gap: 0.5rem;
+	}
+
+	#tix .tix-payment-method .tix-payment-tab {
+		font-size: 0.9375rem;
+		padding: 0.75rem;
+	}
+
+	#tix .tix-payment-method-container fieldset {
+		padding: 0.75rem;
+	}
+
+	#tix .tix-submit .tix-checkout-button {
+		float: none;
+		width: 100%;
+	}
+}
+
+@media (max-width: 400px) {
+
+	#tix .tix-payment-method .tix-payment-tab {
+		flex-basis: 100%;
+	}
+}
+
