@@ -3338,3 +3338,543 @@ table.tix_invoice_table textarea:focus-visible,
 		font-size: 1rem;
 	}
 }
+
+
+/* CampTix - Invoice full-width alignment */
+
+.camptix-invoice-toggle-wrapper {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	clear: both;
+	float: none;
+}
+
+.camptix-invoice-toggle-wrapper table.tix_invoice_table {
+	box-sizing: border-box;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.camptix-invoice-toggle-wrapper .tix-right input,
+.camptix-invoice-toggle-wrapper .tix-right textarea {
+	width: 100%;
+	max-width: 100%;
+}
+
+
+/* ==========================================================================
+   CampTix - Confirmed Tickets Summary
+   ========================================================================== */
+
+/* Ticket summary container */
+
+#tix table.tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin: 1.5rem 0 2rem;
+	padding: 1.25rem;
+	border: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 20%,
+		transparent
+	);
+	border-radius: 20px;
+	border-collapse: separate;
+	border-spacing: 0;
+	background-color: color-mix(
+		in srgb,
+		var(--wp--preset--color--base) 65%,
+		white
+	);
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--atkinson-hyperlegible-next);
+}
+
+/* Column headings */
+
+#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) thead th {
+	padding: 0.75rem 1rem 1rem;
+	border: 0;
+	border-bottom: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 20%,
+		transparent
+	);
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: left;
+}
+
+/* Ticket details */
+
+#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tbody td {
+	padding: 1.25rem 1rem;
+	border: 0;
+	background: transparent;
+	font-size: 1rem;
+	line-height: 1.6;
+	vertical-align: middle;
+	text-align: left;
+}
+
+/* Separate multiple tickets */
+
+#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tbody tr + tr td {
+	border-top: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 15%,
+		transparent
+	);
+}
+
+/* Attendee column */
+
+#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tr > :first-child {
+	width: 40%;
+	overflow-wrap: anywhere;
+}
+
+/* Attendee name */
+
+#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tbody td:first-child strong {
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1.375rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+/* Purchase date */
+
+#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tr > :nth-child(2) {
+	width: 30%;
+}
+
+/* Ticket status and actions */
+
+#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tr > :last-child {
+	width: 30%;
+	text-align: right;
+}
+
+/* Edit information button */
+
+#tix .tix-ticket-form a[href*="tix_action=edit_attendee"] {
+	box-sizing: border-box;
+	display: inline-block;
+	margin-top: 0.75rem;
+	padding: 0.625rem 1.125rem;
+	border: 1px solid var(--wp--preset--color--contrast);
+	border-radius: 999px;
+	background-color: transparent;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 0.9375rem;
+	font-weight: 700;
+	line-height: 1.4;
+	text-align: center;
+	text-decoration: none;
+}
+
+/* Edit button hover */
+
+#tix .tix-ticket-form a[href*="tix_action=edit_attendee"]:hover {
+	background-color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+/* Keyboard accessibility */
+
+#tix .tix-ticket-form a[href*="tix_action=edit_attendee"]:focus-visible {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+/* ==========================================================================
+   CampTix - Responsive Tickets Summary
+   ========================================================================== */
+
+@media (max-width: 700px) {
+
+	#tix table.tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		padding: 1rem;
+		border-radius: 16px;
+	}
+
+	/* Keep headings available to screen readers */
+
+	#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+
+	#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tbody,
+	#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tbody tr {
+		display: block;
+		width: 100%;
+	}
+
+	#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tbody tr {
+		padding: 0.75rem 0;
+	}
+
+	#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tbody td {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 0.375rem 0;
+		border: 0;
+		text-align: left;
+	}
+
+	/* Separate multiple attendees */
+
+	#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tbody tr + tr {
+		margin-top: 1rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid color-mix(
+			in srgb,
+			var(--wp--preset--color--contrast) 20%,
+			transparent
+		);
+	}
+
+	#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tbody tr + tr td {
+		border-top: 0;
+	}
+
+	/* Purchase date label */
+
+	#tix .tix-ticket-form:has(a[href*="tix_action=edit_attendee"]) tbody td:nth-child(2)::before {
+		content: "Purchase Date: ";
+		font-weight: 700;
+	}
+
+	/* Edit information button */
+
+	#tix .tix-ticket-form a[href*="tix_action=edit_attendee"] {
+		width: 100%;
+		min-height: 44px;
+		margin-top: 1rem;
+	}
+}
+
+
+/* ==========================================================================
+   CampTix - Edit Attendee Information
+   ========================================================================== */
+
+/* Attendee information card */
+
+table:has(input[name="tix_ticket_info[first_name]"]) {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	margin: 1.5rem 0 2rem;
+	padding: 1.5rem;
+	border: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 20%,
+		transparent
+	);
+	border-radius: 20px;
+	border-collapse: separate;
+	border-spacing: 0;
+	background-color: color-mix(
+		in srgb,
+		var(--wp--preset--color--base) 65%,
+		white
+	);
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--atkinson-hyperlegible-next);
+}
+
+/* Ticket heading */
+
+table:has(input[name="tix_ticket_info[first_name]"]) th[colspan="2"] {
+	padding: 0 0 1.25rem;
+	border: 0;
+	border-bottom: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 15%,
+		transparent
+	);
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: left;
+}
+
+/* Form rows */
+
+table:has(input[name="tix_ticket_info[first_name]"]) td {
+	padding: 0.875rem 0;
+	border: 0;
+	background: transparent;
+	font-size: 1rem;
+	line-height: 1.5;
+	vertical-align: top;
+}
+
+/* Field labels */
+
+table:has(input[name="tix_ticket_info[first_name]"]) .tix-left {
+	box-sizing: border-box;
+	width: 40%;
+	padding-right: 1.5rem;
+	font-weight: 500;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+table:has(input[name="tix_ticket_info[first_name]"]) .tix-right {
+	box-sizing: border-box;
+	width: 60%;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+table:has(input[name="tix_ticket_info[first_name]"]) label {
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+/* Required field indicator */
+
+table:has(input[name="tix_ticket_info[first_name]"]) .tix-required-star {
+	color: #b84123;
+	font-weight: 700;
+}
+
+/* Input fields */
+
+table:has(input[name="tix_ticket_info[first_name]"]) input[type="text"],
+table:has(input[name="tix_ticket_info[first_name]"]) input[type="email"],
+table:has(input[name="tix_ticket_info[first_name]"]) input[type="url"],
+table:has(input[name="tix_ticket_info[first_name]"]) input[type="tel"],
+table:has(input[name="tix_ticket_info[first_name]"]) input[type="number"],
+table:has(input[name="tix_ticket_info[first_name]"]) select,
+table:has(input[name="tix_ticket_info[first_name]"]) textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 48px;
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 45%,
+		transparent
+	);
+	border-radius: 12px;
+	background-color: color-mix(
+		in srgb,
+		var(--wp--preset--color--base) 30%,
+		white
+	);
+	color: var(--wp--preset--color--contrast);
+	font-family: inherit;
+	font-size: 16px;
+	line-height: 1.5;
+	box-shadow: none;
+}
+
+/* Textareas */
+
+table:has(input[name="tix_ticket_info[first_name]"]) textarea {
+	min-height: 120px;
+	resize: vertical;
+}
+
+/* Radio buttons and checkboxes */
+
+table:has(input[name="tix_ticket_info[first_name]"]) input[type="radio"],
+table:has(input[name="tix_ticket_info[first_name]"]) input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+	margin-right: 0.5rem;
+	vertical-align: middle;
+	accent-color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+}
+
+/* Radio and checkbox groups */
+
+table:has(input[name="tix_ticket_info[first_name]"]) .tix-screen-reader-fieldset {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+table:has(input[name="tix_ticket_info[first_name]"]) .tix-screen-reader-fieldset label {
+	display: inline-block;
+	margin-bottom: 0.5rem;
+	cursor: pointer;
+}
+
+/* Keyboard accessibility */
+
+table:has(input[name="tix_ticket_info[first_name]"]) input:focus-visible,
+table:has(input[name="tix_ticket_info[first_name]"]) select:focus-visible,
+table:has(input[name="tix_ticket_info[first_name]"]) textarea:focus-visible {
+	outline: 2px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+/* Save attendee information button */
+
+form:has(input[name="tix_ticket_info[first_name]"]) input[type="submit"],
+form:has(input[name="tix_ticket_info[first_name]"]) button[type="submit"] {
+	appearance: none;
+	box-sizing: border-box;
+	max-width: 100%;
+	min-height: 52px;
+	padding: 0.875rem 2rem;
+	border: 0;
+	border-radius: 999px;
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--base);
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.4;
+	white-space: normal;
+	cursor: pointer;
+}
+
+/* Save button hover */
+
+form:has(input[name="tix_ticket_info[first_name]"]) input[type="submit"]:hover,
+form:has(input[name="tix_ticket_info[first_name]"]) button[type="submit"]:hover {
+	background-color: var(--wp--preset--color--contrast);
+}
+
+/* Save button keyboard focus */
+
+form:has(input[name="tix_ticket_info[first_name]"]) input[type="submit"]:focus-visible,
+form:has(input[name="tix_ticket_info[first_name]"]) button[type="submit"]:focus-visible {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+/* ==========================================================================
+   CampTix - Responsive Edit Attendee Information
+   ========================================================================== */
+
+@media (max-width: 700px) {
+
+	table:has(input[name="tix_ticket_info[first_name]"]),
+	table:has(input[name="tix_ticket_info[first_name]"]) tbody {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	table:has(input[name="tix_ticket_info[first_name]"]) {
+		padding: 1rem;
+		border-radius: 16px;
+		margin-bottom: 1.5rem;
+	}
+
+	table:has(input[name="tix_ticket_info[first_name]"]) tr {
+		display: block;
+		width: 100%;
+	}
+
+	table:has(input[name="tix_ticket_info[first_name]"]) th,
+	table:has(input[name="tix_ticket_info[first_name]"]) td {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	table:has(input[name="tix_ticket_info[first_name]"]) th[colspan="2"] {
+		font-size: 1.25rem;
+		padding-bottom: 1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	table:has(input[name="tix_ticket_info[first_name]"]) .tix-left {
+		width: 100%;
+		padding: 0.75rem 0 0.375rem;
+		font-weight: 600;
+	}
+
+	table:has(input[name="tix_ticket_info[first_name]"]) .tix-right {
+		width: 100%;
+		padding: 0 0 0.75rem;
+	}
+
+	form:has(input[name="tix_ticket_info[first_name]"]) input[type="submit"],
+	form:has(input[name="tix_ticket_info[first_name]"]) button[type="submit"] {
+		float: none !important;
+		width: 100%;
+		min-height: 52px;
+		font-size: 1rem;
+	}
+}
+
+
+/* ==========================================================================
+   CampTix - Success and information messages
+   ========================================================================== */
+
+.tix-info {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	padding: 1rem 1.25rem;
+	margin: 0 0 1.5rem;
+	border: 1px solid #a6bba1;
+	border-left: 4px solid var(--wp--preset--color--contrast);
+	border-radius: 12px;
+	background-color: #e8efdf;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--atkinson-hyperlegible-next);
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.5;
+	text-align: left;
+}
+
+.tix-info a {
+	color: inherit;
+	font-weight: 700;
+	text-decoration: underline;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+	.tix-info {
+		padding: 0.875rem 1rem;
+		font-size: 0.9375rem;
+	}
+}
