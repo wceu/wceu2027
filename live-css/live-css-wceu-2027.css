@@ -1897,7 +1897,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Ticket selection table */
 
-.wceu-ticket-selection .tix_tickets_table:not(.tix-order-summary) {
+table.tix-tickets-list:not(.tix-order-summary) {
 	width: 100%;
 	max-width: 100%;
 	margin: 1.5rem 0;
@@ -1910,7 +1910,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Table headings */
 
-.wceu-ticket-selection .tix_tickets_table:not(.tix-order-summary) thead th {
+:not(.tix-order-summary) thead th {
 	padding: 0.5rem 1rem;
 	border: 0;
 	background: transparent;
@@ -1919,13 +1919,13 @@ form.contact-form button.pushbutton-wide:focus-visible {
 	text-align: center;
 }
 
-.wceu-ticket-selection .tix_tickets_table thead .tix-column-description {
+table.tix-tickets-list thead .tix-column-description {
 	text-align: left;
 }
 
 /* Individual ticket rows */
 
-.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] > * {
+table.tix-tickets-list tbody tr[class^="tix-ticket-"] > * {
 	padding: 1.5rem 1rem;
 	background-color: color-mix(
 		in srgb,
@@ -1948,7 +1948,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Rounded corners */
 
-.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] > :first-child {
+table.tix-tickets-list tbody tr[class^="tix-ticket-"] > :first-child {
 	border-left: 1px solid color-mix(
 		in srgb,
 		var(--wp--preset--color--contrast) 20%,
@@ -1958,7 +1958,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 	padding-left: 1.5rem;
 }
 
-.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] > :last-child {
+table.tix-tickets-list tbody tr[class^="tix-ticket-"] > :last-child {
 	border-right: 1px solid color-mix(
 		in srgb,
 		var(--wp--preset--color--contrast) 20%,
@@ -1970,7 +1970,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* First ticket emphasis */
 
-.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"]:first-child > * {
+table.tix-tickets-list tbody tr[class^="tix-ticket-"]:first-child > * {
 	background-color: color-mix(
 		in srgb,
 		var(--wp--preset--color--base-2) 25%,
@@ -1980,7 +1980,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Ticket description */
 
-.wceu-ticket-selection .tix_tickets_table tbody .tix-column-description {
+table.tix-tickets-list tbody .tix-column-description {
 	width: 50%;
 	text-align: left;
 	font-weight: 400;
@@ -1988,7 +1988,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Ticket title */
 
-.wceu-ticket-selection .tix-ticket-title {
+table.tix-tickets-list .tix-ticket-title {
 	display: inline-block;
 	margin-bottom: 0.5rem;
 	color: var(--wp--preset--color--contrast);
@@ -2000,7 +2000,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Ticket excerpt */
 
-.wceu-ticket-selection .tix-ticket-excerpt {
+table.tix-tickets-list .tix-ticket-excerpt {
 	font-size: 0.9375rem;
 	font-weight: 400;
 	line-height: 1.5;
@@ -2008,7 +2008,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Ticket price */
 
-.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] .tix-column-price {
+table.tix-tickets-list tbody tr[class^="tix-ticket-"] .tix-column-price {
 	color: var(--wp--preset--color--contrast);
 	font-family: var(--wp--preset--font-family--bricolage-grotesque);
 	font-size: 1.625rem;
@@ -2019,7 +2019,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Remaining tickets */
 
-.wceu-ticket-selection .tix_tickets_table tbody .tix-column-remaining {
+table.tix-tickets-list tbody .tix-column-remaining {
 	font-size: 1rem;
 	font-weight: 500;
 	text-align: center;
@@ -2027,11 +2027,11 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Quantity */
 
-.wceu-ticket-selection .tix_tickets_table .tix-column-quantity {
+table.tix-tickets-list .tix-column-quantity {
 	text-align: center;
 }
 
-.wceu-ticket-selection .tix-column-quantity select {
+table.tix-tickets-list .tix-column-quantity select {
 	box-sizing: border-box;
 	min-width: 72px;
 	min-height: 48px;
@@ -2089,19 +2089,19 @@ form.contact-form button.pushbutton-wide:focus-visible {
 /* Tablet */
 
 @media (max-width: 782px) {
-	.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] > * {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] > * {
 		padding: 1rem 0.625rem;
 	}
 
-	.wceu-ticket-selection .tix-ticket-title {
+	table.tix-tickets-list .tix-ticket-title {
 		font-size: 1.125rem;
 	}
 
-	.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] .tix-column-price {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] .tix-column-price {
 		font-size: 1.25rem;
 	}
 
-	.wceu-ticket-selection .tix-column-quantity select {
+	table.tix-tickets-list .tix-column-quantity select {
 		min-width: 60px;
 	}
 }
@@ -2113,25 +2113,25 @@ form.contact-form button.pushbutton-wide:focus-visible {
 		overflow-x: auto;
 	}
 
-	.wceu-ticket-selection .tix_tickets_table:not(.tix-order-summary) {
+	table.tix-tickets-list:not(.tix-order-summary) {
 		min-width: 460px;
 		border-spacing: 0 0.75rem;
 	}
 
-	.wceu-ticket-selection .tix_tickets_table:not(.tix-order-summary) thead th {
+	table.tix-tickets-list:not(.tix-order-summary) thead th {
 		padding: 0.5rem;
 		font-size: 0.75rem;
 	}
 
-	.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] > :first-child {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] > :first-child {
 		padding-left: 0.75rem;
 	}
 
-	.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] > :last-child {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] > :last-child {
 		padding-right: 0.75rem;
 	}
 
-	.wceu-ticket-selection .tix-ticket-excerpt {
+	table.tix-tickets-list .tix-ticket-excerpt {
 		font-size: 0.8125rem;
 	}
 
@@ -2146,20 +2146,20 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Column headings */
 
-.wceu-ticket-selection .tix_tickets_table thead th {
+table.tix-tickets-list thead th {
 	font-family: var(--wp--preset--font-family--bricolage-grotesque);
 	font-size: 1rem;
 	font-weight: 700;
 }
 
-.wceu-ticket-selection .tix_tickets_table thead th:first-child {
+table.tix-tickets-list thead th:first-child {
 	text-align: left;
 	padding-left: 1.5rem;
 }
 
 /* Ticket titles */
 
-.wceu-ticket-selection .tix-ticket-title {
+table.tix-tickets-list .tix-ticket-title {
 	display: block;
 	font-size: 1.625rem;
 	font-weight: 800;
@@ -2169,11 +2169,11 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* Ticket descriptions */
 
-.wceu-ticket-selection .tix-column-description {
+table.tix-tickets-list .tix-column-description {
 	line-height: 1.5;
 }
 
-.wceu-ticket-selection .tix-ticket-excerpt {
+table.tix-tickets-list .tix-ticket-excerpt {
 	display: block;
 	font-size: 0.9375rem;
 	line-height: 1.5;
@@ -2213,11 +2213,11 @@ form.contact-form button.pushbutton-wide:focus-visible {
 /* Mobile refinements */
 
 @media (max-width: 600px) {
-	.wceu-ticket-selection .tix-ticket-title {
+	table.tix-tickets-list .tix-ticket-title {
 		font-size: 1.25rem;
 	}
 
-	.wceu-ticket-selection .tix_tickets_table thead th {
+	table.tix-tickets-list thead th {
 		font-size: 0.8125rem;
 	}
 
@@ -2230,7 +2230,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* CampTix - Final typography refinements */
 
-.wceu-ticket-selection .tix-ticket-title {
+table.tix-tickets-list .tix-ticket-title {
 	display: block;
 	font-size: 1.5rem;
 	font-weight: 700;
@@ -2238,28 +2238,28 @@ form.contact-form button.pushbutton-wide:focus-visible {
 	margin: 0 0 0.5rem;
 }
 
-.wceu-ticket-selection .tix-ticket-title + br {
+table.tix-tickets-list .tix-ticket-title + br {
 	display: none;
 }
 
-.wceu-ticket-selection .tix-ticket-excerpt {
+table.tix-tickets-list .tix-ticket-excerpt {
 	display: block;
 	margin: 0;
 	padding: 0;
 	line-height: 1.5;
 }
 
-.wceu-ticket-selection .tix-ticket-excerpt p {
+table.tix-tickets-list .tix-ticket-excerpt p {
 	margin: 0;
 }
 
-.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] > * {
+table.tix-tickets-list tbody tr[class^="tix-ticket-"] > * {
 	padding-top: 1.25rem;
 	padding-bottom: 1.25rem;
 }
 
 @media (max-width: 600px) {
-	.wceu-ticket-selection .tix-ticket-title {
+	table.tix-tickets-list .tix-ticket-title {
 		font-size: 1.25rem;
 	}
 }
@@ -2267,7 +2267,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 /* CampTix - Column headings */
 
-.wceu-ticket-selection #tix table.tix_tickets_table th:not([scope="row"]) {
+table.tix-tickets-list th:not([scope="row"]) {
 	font-family: var(--wp--preset--font-family--bricolage-grotesque), sans-serif !important;
 	font-size: 20px !important;
 	font-weight: 700 !important;
@@ -2279,19 +2279,19 @@ form.contact-form button.pushbutton-wide:focus-visible {
 	color: var(--wp--preset--color--contrast) !important;
 }
 
-.wceu-ticket-selection #tix table.tix_tickets_table th.tix-column-description:not([scope="row"]) {
+table.tix-tickets-list th.tix-column-description:not([scope="row"]) {
 	text-align: left !important;
 	padding-left: 24px !important;
 }
 
-.wceu-ticket-selection #tix table.tix_tickets_table th.tix-column-price,
-.wceu-ticket-selection #tix table.tix_tickets_table th.tix-column-remaining,
-.wceu-ticket-selection #tix table.tix_tickets_table th.tix-column-quantity {
+table.tix-tickets-list th.tix-column-price,
+table.tix-tickets-list th.tix-column-remaining,
+table.tix-tickets-list th.tix-column-quantity {
 	text-align: center !important;
 }
 
 @media (max-width: 600px) {
-	.wceu-ticket-selection #tix table.tix_tickets_table th:not([scope="row"]) {
+	table.tix-tickets-liste th:not([scope="row"]) {
 		font-size: 14px !important;
 	}
 }
@@ -2309,7 +2309,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 		overflow-x: visible;
 	}
 
-	.wceu-ticket-selection .tix_tickets_table:has(.tix-column-quantity select) {
+	table.tix-tickets-list:has(.tix-column-quantity select) {
 		display: block;
 		width: 100%;
 		min-width: 0;
@@ -2318,15 +2318,15 @@ form.contact-form button.pushbutton-wide:focus-visible {
 		border-spacing: 0;
 	}
 
-	.wceu-ticket-selection .tix_tickets_table:has(.tix-column-quantity select) tbody {
+	table.tix-tickets-list:has(.tix-column-quantity select) tbody {
 		display: block;
 		width: 100%;
 	}
 
 	/* Visually hide the original table headings */
 
-	.wceu-ticket-selection .tix_tickets_table:has(.tix-column-quantity select) thead,
-	.wceu-ticket-selection .tix_tickets_table:has(.tix-column-quantity select) tr:has(th.tix-column-price) {
+	table.tix-tickets-list:has(.tix-column-quantity select) thead,
+	table.tix-tickets-list:has(.tix-column-quantity select) tr:has(th.tix-column-price) {
 		position: absolute;
 		width: 1px;
 		height: 1px;
@@ -2340,7 +2340,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 	/* Convert each ticket row into a card */
 
-	.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 0;
@@ -2363,7 +2363,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 	/* First ticket emphasis */
 
-	.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"]:first-child {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"]:first-child {
 		background-color: color-mix(
 			in srgb,
 			var(--wp--preset--color--base-2) 25%,
@@ -2373,7 +2373,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 	/* Reset desktop cell styling */
 
-	.wceu-ticket-selection #tix .tix_tickets_table tbody tr[class^="tix-ticket-"] > * {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] > * {
 		display: block;
 		box-sizing: border-box;
 		width: auto;
@@ -2387,7 +2387,7 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 	/* Ticket description - full width */
 
-	.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] .tix-column-description {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] .tix-column-description {
 		grid-column: 1 / -1;
 		padding-bottom: 1rem !important;
 		margin-bottom: 0.875rem !important;
@@ -2399,22 +2399,22 @@ form.contact-form button.pushbutton-wide:focus-visible {
 		text-align: left;
 	}
 
-	.wceu-ticket-selection .tix-ticket-title {
+	table.tix-tickets-list .tix-ticket-title {
 		font-size: 1.375rem;
 		line-height: 1.2;
 		margin-bottom: 0.5rem;
 	}
 
-	.wceu-ticket-selection .tix-ticket-excerpt {
+	table.tix-tickets-list .tix-ticket-excerpt {
 		font-size: 0.9375rem;
 		line-height: 1.5;
 	}
 
 	/* Price, remaining tickets and quantity */
 
-	.wceu-ticket-selection #tix .tix_tickets_table tbody tr[class^="tix-ticket-"] .tix-column-price,
-	.wceu-ticket-selection #tix .tix_tickets_table tbody tr[class^="tix-ticket-"] .tix-column-remaining,
-	.wceu-ticket-selection #tix .tix_tickets_table tbody tr[class^="tix-ticket-"] .tix-column-quantity {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] .tix-column-price,
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] .tix-column-remaining,
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] .tix-column-quantity {
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-start;
@@ -2425,9 +2425,9 @@ form.contact-form button.pushbutton-wide:focus-visible {
 
 	/* Mobile column labels */
 
-	.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] .tix-column-price::before,
-	.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] .tix-column-remaining::before,
-	.wceu-ticket-selection .tix_tickets_table tbody tr[class^="tix-ticket-"] .tix-column-quantity::before {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] .tix-column-price::before,
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] .tix-column-remaining::before,
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] .tix-column-quantity::before {
 		display: block;
 		font-family: var(--wp--preset--font-family--atkinson-hyperlegible-next);
 		font-size: 0.8125rem;
@@ -2436,34 +2436,34 @@ form.contact-form button.pushbutton-wide:focus-visible {
 		color: var(--wp--preset--color--contrast);
 	}
 
-	.wceu-ticket-selection .tix_tickets_table tbody .tix-column-price::before {
+	table.tix-tickets-list tbody .tix-column-price::before {
 		content: "Price";
 	}
 
-	.wceu-ticket-selection .tix_tickets_table tbody .tix-column-remaining::before {
+	table.tix-tickets-list tbody .tix-column-remaining::before {
 		content: "Remaining";
 	}
 
-	.wceu-ticket-selection .tix_tickets_table tbody .tix-column-quantity::before {
+	table.tix-tickets-list tbody .tix-column-quantity::before {
 		content: "Quantity";
 	}
 
 	/* Price */
 
-	.wceu-ticket-selection #tix .tix_tickets_table tbody tr[class^="tix-ticket-"] .tix-column-price {
+	table.tix-tickets-list tbody tr[class^="tix-ticket-"] .tix-column-price {
 		font-size: 1.25rem;
 		font-weight: 800;
 	}
 
 	/* Remaining tickets */
 
-	.wceu-ticket-selection .tix_tickets_table tbody .tix-column-remaining {
+	table.tix-tickets-list tbody .tix-column-remaining {
 		font-size: 1rem;
 	}
 
 	/* Quantity dropdown */
 
-	.wceu-ticket-selection .tix-column-quantity select {
+	table.tix-tickets-list .tix-column-quantity select {
 		width: 64px;
 		min-width: 0;
 		max-width: 100%;
@@ -3113,3 +3113,38 @@ table.tix-order-summary tr.tix-row-total strong {
 	}
 }
 
+
+/* ==========================================================================
+   CampTix - Error messages
+   ========================================================================== */
+
+#tix-errors {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin: 0 0 1.5rem;
+}
+
+#tix-errors .tix-error {
+	box-sizing: border-box;
+	padding: 1rem 1.25rem;
+	margin-bottom: 0.75rem;
+	border: 1px solid #b84123;
+	border-left: 4px solid #b84123;
+	border-radius: 12px;
+	background-color: #fae8df;
+	color: #713522;
+	font-family: var(--wp--preset--font-family--atkinson-hyperlegible-next);
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.5;
+	text-align: left;
+}
+
+@media (max-width: 700px) {
+
+	#tix-errors .tix-error {
+		padding: 0.875rem 1rem;
+		font-size: 0.9375rem;
+	}
+}
