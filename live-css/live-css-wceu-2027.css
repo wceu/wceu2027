@@ -3878,3 +3878,110 @@ form:has(input[name="tix_ticket_info[first_name]"]) button[type="submit"]:focus-
 		font-size: 0.9375rem;
 	}
 }
+
+
+/* ==========================================================================
+   CampTix - Previously assigned tickets
+   ========================================================================== */
+
+/* Assigned tickets notification */
+
+#tix-infos .tix-info:has(a[href*="tix_action=edit_attendee"]) {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	padding: 1.25rem 1.5rem;
+	margin-bottom: 2rem;
+	border: 1px solid #a6bba1;
+	border-radius: 16px;
+	background-color: #e8efdf;
+	color: var(--wp--preset--color--contrast);
+}
+
+/* Notification heading */
+
+#tix-infos .tix-info:has(a[href*="tix_action=edit_attendee"]) > p {
+	margin: 0 0 1rem;
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+/* Assigned tickets list */
+
+#tix-infos .tix-info:has(a[href*="tix_action=edit_attendee"]) ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Individual ticket */
+
+#tix-infos .tix-info li:has(a[href*="tix_action=edit_attendee"]) {
+	margin: 0;
+	padding: 1rem 0;
+	border-top: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 20%,
+		transparent
+	);
+	font-size: 1rem;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+#tix-infos .tix-info li:has(a[href*="tix_action=edit_attendee"]):last-child {
+	padding-bottom: 0;
+}
+
+/* Edit information button */
+
+#tix-infos .tix-info a[href*="tix_action=edit_attendee"] {
+	box-sizing: border-box;
+	display: inline-block;
+	margin-left: 0.75rem;
+	padding: 0.5rem 1rem;
+	border: 1px solid var(--wp--preset--color--contrast);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 0.9375rem;
+	font-weight: 700;
+	line-height: 1.4;
+	text-decoration: none;
+	text-align: center;
+}
+
+#tix-infos .tix-info a[href*="tix_action=edit_attendee"]:hover {
+	background-color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+#tix-infos .tix-info a[href*="tix_action=edit_attendee"]:focus-visible {
+	outline: 3px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+	#tix-infos .tix-info:has(a[href*="tix_action=edit_attendee"]) {
+		padding: 1rem;
+		border-radius: 12px;
+	}
+
+	#tix-infos .tix-info:has(a[href*="tix_action=edit_attendee"]) > p {
+		font-size: 1rem;
+	}
+
+	#tix-infos .tix-info a[href*="tix_action=edit_attendee"] {
+		display: block;
+		width: 100%;
+		min-height: 44px;
+		margin: 0.75rem 0 0;
+		padding: 0.75rem 1rem;
+	}
+}
