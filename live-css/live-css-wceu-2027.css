@@ -4095,8 +4095,3 @@ form:has(input[name="tix_ticket_info[first_name]"]) button[type="submit"]:focus-
 	}
 }
 
-/* Lumi's test – remove after checking */
-.wceu-test-commit {
-	outline: 6px dashed var(--wp--preset--color--custom-orange-primary);
-	outline-offset: 4px;
-}
