@@ -1884,8 +1884,3 @@ form.contact-form button.pushbutton-wide:focus-visible {
 }
 
 
-/* Lumi's test – remove after checking */
-.wceu-test-commit {
-	outline: 6px dashed red;
-	outline-offset: 4px;
-}
