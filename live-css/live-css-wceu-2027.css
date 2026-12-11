@@ -1882,3 +1882,10 @@ form.contact-form button.pushbutton-wide:focus-visible {
 	background-repeat: repeat-x !important;
 	background-position: 0 50% !important;
 }
+
+
+/* Lumi's test – remove after checking */
+.wceu-test-commit {
+	outline: 6px dashed red;
+	outline-offset: 4px;
+}
