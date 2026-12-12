@@ -4095,3 +4095,53 @@ form:has(input[name="tix_ticket_info[first_name]"]) button[type="submit"]:focus-
 	}
 }
 
+
+/* Call for Sponsor page - accordion packages
+   Header: availability label on its own line, package name left, price right with its label above,
+   round open/close icon. On narrow screens the price drops under the name. */
+.wceu-packages .wp-block-accordion-heading__toggle {
+    gap: 1.5rem;
+}
+
+.wceu-packages .wp-block-accordion-heading__toggle-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    column-gap: 1rem;
+    row-gap: .25rem;
+    min-width: 0;
+}
+
+.wceu-packages .wp-block-accordion-heading__toggle-title em {
+    flex-basis: 100%;
+    font-style: normal;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.wceu-packages .wp-block-accordion-heading__toggle-title mark {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background-color: transparent;
+    font-size: 1.5em;
+    line-height: 1.1;
+}
+
+.wceu-packages .wp-block-accordion-heading__toggle-title mark em {
+    flex-basis: auto;
+    color: var(--wp--preset--color--base);
+}
+
+.wceu-packages .wp-block-accordion-heading__toggle-icon {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: 400;
+}
