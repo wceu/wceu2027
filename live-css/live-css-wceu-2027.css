@@ -4113,35 +4113,33 @@ form:has(input[name="tix_ticket_info[first_name]"]) button[type="submit"]:focus-
     min-width: 0;
 }
 
-.wceu-packages .wp-block-accordion-heading__toggle-title em {
-    flex-basis: 100%;
-    font-style: normal;
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-
-.wceu-packages .wp-block-accordion-heading__toggle-title mark {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    background-color: transparent;
-    font-size: 1.5em;
-    line-height: 1.1;
-}
-
 .wceu-packages .wp-block-accordion-heading__toggle-title mark em {
     flex-basis: auto;
-    color: var(--wp--preset--color--base);
+    color: inherit;
 }
 
+/* Round icon with a chevron: the block's "+" character is hidden (font-size: 0) and the
+   chevron is drawn with borders. It points down when closed and turns up when open
+   (overrides core's 45deg rotation, which turns "+" into "x"). */
 .wceu-packages .wp-block-accordion-heading__toggle-icon {
     flex-shrink: 0;
     width: 2.75rem;
     height: 2.75rem;
     border: 1px solid currentColor;
     border-radius: 50%;
-    font-size: 1.5rem;
-    font-weight: 400;
+    font-size: 0;
+}
+
+.wceu-packages .wp-block-accordion-heading__toggle-icon::before {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    margin-top: -.25rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.wceu-packages .wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+    transform: rotate(180deg);
 }
