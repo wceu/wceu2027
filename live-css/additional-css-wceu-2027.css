@@ -299,3 +299,32 @@ header .wp-block-search.wp-block-search__button-only .wp-block-search__input {
 .wceu-org .wordcamp-organizers .wordcamp-image__avatar-container {
 	container-type: inline-size;
 }
+/* Prevent overflow in the Photographers card without changing typography. */
+@media (max-width: 1200px) {
+    .call-card-photographer {
+        min-width: 0;
+    }
+
+    .call-card-photographer h3 {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .call-card-photographer .is-nowrap {
+        min-width: 0;
+        gap: 0.5rem;
+        flex-wrap: nowrap !important;
+    }
+
+    .call-card-photographer figure {
+        flex: 0 0 40px;
+    }
+
+    .call-card-photographer .wceu-tag {
+        min-width: 0;
+        white-space: normal;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+}
