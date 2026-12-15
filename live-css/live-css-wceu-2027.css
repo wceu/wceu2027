@@ -599,179 +599,405 @@ header .wp-block-search__button {
 	color: inherit;
 }
 
-/* ---- Header search: zero layout shift ----
-   The icon keeps a fixed 40px slot; the field opens to the LEFT as an overlay
-   (over the menu) instead of pushing the menu. The width animation lives in
-   additional-css-wceu-2027.css (Remote CSS strips "transition"). */
+/* ---- Header search: layer above the menu ---- */
 header .wp-block-search.wp-block-search__button-only {
-	position: relative;
-	flex: 0 0 40px;
-	width: 40px;
-	height: 42px;
-	margin: 0;
+    position: relative;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 42px;
+    margin: 0;
 }
 
 header .wp-block-search.wp-block-search__button-only .wp-block-search__inside-wrapper {
-	position: absolute;
-	top: 50%;
-	right: 0;
-	left: auto;
-	z-index: 10;
-	display: flex;
-	align-items: center;
-	justify-content: flex-end;
-	/* fixed width (field + gap + icon), so the icon never moves while the field animates */
-	width: calc(min(320px, 60vw) + 0.25rem + 40px) !important;
-	min-width: 0 !important;
-	max-width: none;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	transform: translateY(-50%);
-	pointer-events: none;
-}
-
-header .wp-block-search.wp-block-search__button-only .wp-block-search__inside-wrapper > * {
-	pointer-events: auto;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: calc(100% - 4.75rem) !important;
+    min-width: 0 !important;
+    max-width: none;
+    height: 48px;
+    padding: 0 .75rem 0 .375rem;
+    border: 2px solid var(--wp--preset--color--contrast);
+    border-radius: 999px;
+    background-color: #fff;
+    transform: translateY(-50%);
 }
 
 header .wp-block-search.wp-block-search__button-only .wp-block-search__input {
-	box-sizing: border-box;
-	flex: 0 0 auto;
-	width: min(320px, 60vw);
-	min-width: 0; /* core's 3rem would make the field jump open */
-	height: 42px;
-	margin: 0 0.25rem 0 0;
-	padding: 0 1.125rem;
-	border: 2px solid color-mix(in srgb, var(--wp--preset--color--contrast) 25%, transparent);
-	border-radius: 999px;
-	background-color: var(--wp--preset--color--base);
-	color: var(--wp--preset--color--contrast);
-	font-size: var(--wp--preset--font-size--medium);
-}
-
-header .wp-block-search.wp-block-search__button-only .wp-block-search__input:focus {
-	border-color: var(--wp--preset--color--accent);
-	outline: 3px solid color-mix(in srgb, var(--wp--preset--color--accent) 25%, transparent);
-	outline-offset: 0;
-}
-
-/* core clips the closed search (overflow: hidden) to its 40px slot, which would
-   cut the field off at once instead of letting it shrink */
-header .wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden,
-header .wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden .wp-block-search__inside-wrapper {
-	overflow: visible;
-}
-
-header .wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden .wp-block-search__input {
-	flex-basis: auto; /* core sets 0, which skips the width animation */
-	width: 0;
-	margin: 0;
-	padding: 0;
-	border-width: 0;
-	outline: 0;
+    flex: 1 1 auto;
+    order: 2;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 .25rem;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background-color: transparent;
+    color: var(--wp--preset--color--contrast);
+    font-size: var(--wp--preset--font-size--medium);
 }
 
 header .wp-block-search.wp-block-search__button-only .wp-block-search__button {
-	flex-shrink: 0;
-	width: 40px;
-	height: 42px;
-	margin: 0;
+    flex-shrink: 0;
+    order: 1;
+    width: 40px;
+    height: 42px;
+    margin: 0;
 }
 
-/* ---- Main menu: dropdown (desktop) ---- */
-header .wp-block-navigation .wp-block-navigation__submenu-container {
-	min-width: 15rem !important;
-	padding: 0.5rem !important;
-	border: 0 !important;
-	border-radius: 18px;
-	background-color: var(--wp--preset--color--base) !important;
-	color: var(--wp--preset--color--contrast) !important;
-	box-shadow: 0 12px 32px rgba(27, 61, 58, 0.18);
+header .wp-block-search.wp-block-search__button-only:not(.wp-block-search__searchfield-hidden)::after {
+    content: "Cancel";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    padding: .75rem 0;
+    color: var(--wp--preset--color--contrast);
+    font-size: var(--wp--preset--font-size--medium);
+    font-weight: 700;
+    line-height: 1;
+    transform: translateY(-50%);
+    cursor: pointer;
 }
 
-header .wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-	padding: 0.625rem 0.875rem !important;
-	border-radius: 12px;
-	font-weight: 700;
+header .wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden .wp-block-search__inside-wrapper {
+    width: 40px !important;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
 }
 
-header .wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover,
-header .wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus-visible {
-	background-color: var(--wp--preset--color--base-2);
-	text-decoration: none;
+header .wp-block-search.wp-block-search__button-only.wp-block-search__searchfield-hidden .wp-block-search__input {
+    flex: 0 0 auto;
+    width: 0;
+    padding: 0;
 }
 
-/* ---- Main menu: mobile overlay (Pino, large Bricolage items) ---- */
+/* ---- Main menu: desktop (1200px+) ---- */
+@media (min-width: 1200px) {
+    /* Open search spans the menu */
+    header .wp-block-group:has(> .wp-block-search:not(.wp-block-search__searchfield-hidden)) {
+        display: grid;
+        grid-template-columns: auto 40px auto;
+    }
+
+    header .wp-block-group:has(> .wp-block-search:not(.wp-block-search__searchfield-hidden)) > * {
+        grid-row: 1;
+    }
+
+    header .wp-block-group:has(> .wp-block-search:not(.wp-block-search__searchfield-hidden)) > .wp-block-navigation {
+        grid-column: 1;
+    }
+
+    header .wp-block-search.wp-block-search__button-only:not(.wp-block-search__searchfield-hidden) {
+        z-index: 2;
+        grid-column: 1 / 3;
+        width: 100%;
+        height: 48px;
+        background-color: var(--wp--preset--color--base);
+    }
+
+    /* Pills carry their own padding */
+    header .wp-block-navigation .wp-block-navigation__responsive-container-content > .wp-block-navigation__container {
+        flex-wrap: nowrap;
+        gap: 4px;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__container > .wp-block-navigation-item {
+        border-radius: 999px;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__container > .wp-block-navigation-item:hover,
+    header .wp-block-navigation .wp-block-navigation__container > .wp-block-navigation-item:has(> [aria-expanded="true"]) {
+        background-color: var(--wp--preset--color--base-2);
+    }
+
+    header .wp-block-navigation .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+        padding: .5rem .875rem;
+        color: var(--wp--preset--color--contrast);
+        line-height: 1.5;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__container > .has-child > .wp-block-navigation-item__content {
+        padding-right: .25rem;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-icon {
+        display: flex;
+        align-items: center;
+        align-self: stretch;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0 .875rem 0 .25rem;
+        background-color: transparent;
+        color: var(--wp--preset--color--contrast);
+        cursor: pointer;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-icon svg {
+        width: 12px;
+        height: 12px;
+        margin: 0;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-icon[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+    }
+
+    header .wp-block-navigation.is-responsive .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-container {
+        top: calc(100% + .75rem);
+        left: -.625rem;
+        right: auto;
+        box-sizing: border-box;
+        gap: 2px;
+        width: 278px;
+        min-width: 278px !important;
+        padding: .75rem .5rem !important;
+        border: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast) 10%, var(--wp--preset--color--base)) !important;
+        border-radius: 20px;
+        background-color: var(--wp--preset--color--base) !important;
+        color: var(--wp--preset--color--contrast) !important;
+        box-shadow: 0 12px 32px rgba(27, 61, 58, 0.18);
+    }
+
+    /* Hover bridge to the flyout */
+    header .wp-block-navigation .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-container::before {
+        content: "";
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        right: 0;
+        height: .875rem;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+        padding: .625rem 1rem !important;
+        border-radius: 10px;
+        color: var(--wp--preset--color--contrast);
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover,
+    header .wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus-visible,
+    header .wp-block-navigation .wp-block-navigation__submenu-container .current-menu-item > .wp-block-navigation-item__content {
+        background-color: var(--wp--preset--color--base-2);
+        text-decoration: none;
+    }
+}
+
+/* Small laptops: tighter row */
+@media (min-width: 1200px) and (max-width: 1319px) {
+    header .wp-block-navigation .wp-block-navigation__container > .wp-block-navigation-item {
+        font-size: .9375rem;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+        padding-left: .625rem;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__container > .has-child > .wp-block-navigation__submenu-icon {
+        padding-right: .625rem;
+    }
+}
+
+/* ---- Mobile menu: overlay (below 1200px) ---- */
 .wp-block-navigation__responsive-container.is-menu-open {
-	padding: 1.5rem 1.5rem 2.5rem !important;
-	background-color: var(--wp--preset--color--contrast) !important;
-	color: var(--wp--preset--color--base) !important;
+    padding: 1.5rem 1.5rem 2.5rem !important;
+    background-color: var(--wp--preset--color--base) !important;
+    color: var(--wp--preset--color--contrast) !important;
+    text-align: left;
 }
 
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-close {
-	color: var(--wp--preset--color--base);
+/* Default menu, before an overlay is set */
+.wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) .wp-block-navigation__responsive-container-content,
+.wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) .wp-block-navigation__container,
+.wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) .wp-block-navigation-item {
+    align-items: flex-start !important;
+    text-align: left !important;
 }
 
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
-	gap: 1.25rem !important;
+.wp-block-navigation__responsive-container.is-menu-open:has(.wceu-overlay) {
+    padding: 0 !important;
 }
 
-/* Left-align the overlay (the desktop menu is right-aligned). */
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container,
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item,
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
-	align-items: flex-start !important;
-	text-align: left;
+.wceu-overlay {
+    box-sizing: border-box;
+    min-height: 100%;
+    font-size: var(--wp--preset--font-size--medium);
 }
 
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
-	font-family: var(--wp--preset--font-family--bricolage-grotesque);
-	font-size: 2rem;
-	font-weight: 800;
-	line-height: 1.1;
-	letter-spacing: -0.02em;
+.wceu-overlay .wp-block-buttons {
+    display: flex;
 }
 
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
-	padding: 0.5rem 0 0 1rem !important;
-	background-color: transparent !important;
-	color: inherit !important;
-	box-shadow: none;
+header .wp-block-navigation__responsive-container-open,
+.wceu-overlay .wp-block-navigation-overlay-close {
+    align-items: center;
+    justify-content: flex-end;
+    width: 32px;
+    height: 42px;
+    padding: 0;
+    color: var(--wp--preset--color--contrast);
 }
 
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-	font-size: var(--wp--preset--font-size--large);
-	font-weight: 400;
-	opacity: 0.85;
+.wceu-overlay .wp-block-navigation-overlay-close {
+    display: flex;
 }
 
-.wp-block-navigation__responsive-container.is-menu-open a:hover,
-.wp-block-navigation__responsive-container.is-menu-open a:focus-visible {
-	color: var(--wp--preset--color--base-2);
-	text-decoration: none;
+/* Focus ring for keyboard only */
+.wceu-overlay :focus:not(:focus-visible) {
+    outline: 0;
 }
 
-/* ---- Header on phones: logo left, search + menu right, no button (Newsletter is in the menu) ---- */
+/* Rows */
+.wceu-overlay .wp-block-accordion-item,
+.wceu-overlay > .wp-block-navigation .wp-block-navigation-item {
+    margin: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast) 15%, transparent);
+}
+
+.wceu-overlay .wp-block-accordion-heading {
+    margin: 0;
+}
+
+.wceu-overlay .wp-block-accordion-heading .wp-block-accordion-heading__toggle,
+.wceu-overlay > .wp-block-navigation .wp-block-navigation-item .wp-block-navigation-item__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 62px;
+    padding: .75rem 0;
+    color: var(--wp--preset--color--contrast);
+    font-family: var(--wp--preset--font-family--bricolage-grotesque);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.wceu-overlay .wp-block-accordion-heading__toggle:hover .wp-block-accordion-heading__toggle-title {
+    text-decoration: none;
+}
+
+/* Chevron */
+.wceu-overlay .wp-block-accordion-heading__toggle-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0;
+}
+
+.wceu-overlay .wp-block-accordion-heading__toggle-icon::before {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    margin-top: -.3125rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.wceu-overlay .wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+    transform: rotate(180deg);
+}
+
+.wceu-overlay .wp-block-accordion-panel {
+    margin: 0;
+    padding: 0 0 1rem;
+}
+
+.wceu-overlay .wp-block-navigation,
+.wceu-overlay .wp-block-navigation .wp-block-navigation__container,
+.wceu-overlay .wp-block-navigation .wp-block-navigation-item {
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+}
+
+.wceu-overlay .wp-block-accordion-panel .wp-block-navigation-item .wp-block-navigation-item__content {
+    display: block;
+    width: 100%;
+    padding: .625rem 0;
+    color: var(--wp--preset--color--contrast);
+    font-size: var(--wp--preset--font-size--medium);
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    text-decoration: none;
+}
+
+.wceu-overlay .wp-block-accordion-panel .current-menu-item .wp-block-navigation-item__content {
+    font-weight: 700;
+}
+
+.wceu-overlay .wp-block-navigation .wp-block-navigation-item .wp-block-navigation-item__content:hover,
+.wceu-overlay .wp-block-navigation .wp-block-navigation-item .wp-block-navigation-item__content:focus-visible {
+    color: var(--wp--preset--color--accent);
+}
+
+/* ---- Header below 1200px ---- */
+@media (max-width: 1199px) {
+    header .wp-block-navigation .wp-block-navigation__responsive-container-open:not(.always-shown) {
+        display: flex;
+    }
+
+    header .wp-block-navigation .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+        display: none;
+    }
+
+    header .wp-block-navigation {
+        order: 3;
+    }
+
+    /* Open search covers the bar */
+    header .wp-block-group:has(> .wp-block-group > .wp-block-search) {
+        position: relative;
+    }
+
+    header .wp-block-search.wp-block-search__button-only:not(.wp-block-search__searchfield-hidden) {
+        position: absolute;
+        top: -2px;
+        right: 0;
+        bottom: -2px;
+        left: -2px;
+        z-index: 2;
+        width: auto;
+        height: auto;
+        background-color: var(--wp--preset--color--base);
+    }
+}
+
+/* ---- Header on phones ---- */
 @media (max-width: 599px) {
-	header .wp-block-group:has(> .wp-block-site-logo) {
-		flex-shrink: 0;
-	}
+    header .wp-block-group:has(> .wp-block-site-logo) {
+        flex-shrink: 0;
+    }
 
-	header .wp-block-site-logo img {
-		width: 104px !important;
-		height: auto;
-	}
+    header .wp-block-site-logo img {
+        width: 104px !important;
+        height: auto;
+    }
 
-	header .wp-block-buttons {
-		display: none;
-	}
-
-	header .wp-block-navigation {
-		order: 3;
-	}
+    header .wp-block-group > .wp-block-navigation ~ .wp-block-buttons {
+        display: none;
+    }
 }
+
 
 /* ---- Cookie notice (Jetpack "EU Cookie Law" widget) ----
    Jetpack puts text, <br> and the link loose in #eu-cookie-law, so no flex/grid:
