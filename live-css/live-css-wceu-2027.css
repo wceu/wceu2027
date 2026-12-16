@@ -4260,6 +4260,210 @@ form:has(input[name="tix_ticket_info[first_name]"]) button[type="submit"]:focus-
 	text-align: left;
 }
 
+
+/* ==========================================================================
+   CampTix - Visa Invitation Letter
+   ========================================================================== */
+
+/* Visa invitation letter wrapper */
+
+.camptix-visa-letter-toggle-wrapper {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	margin: 1.5rem 0 2rem;
+	float: none;
+	clear: both;
+}
+
+/* Visa invitation letter checkbox */
+
+#camptix-need-visa-letter {
+	width: 20px;
+	height: 20px;
+	margin: 0 0.5rem 0 0;
+	vertical-align: middle;
+	accent-color: var(--wp--preset--color--contrast);
+	cursor: pointer;
+}
+
+/* Checkbox label */
+
+label[for="camptix-need-visa-letter"] {
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1.125rem;
+	font-weight: 700;
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+/* Visa invitation letter card */
+
+table.camptix-visa-letter-details.tix_visa_letter_table {
+	box-sizing: border-box;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0;
+	margin: 1rem 0 1.5rem;
+	padding: 1.5rem;
+	border: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 20%,
+		transparent
+	);
+	border-radius: 20px;
+	border-collapse: separate;
+	border-spacing: 0;
+	background-color: color-mix(
+		in srgb,
+		var(--wp--preset--color--base) 65%,
+		white
+	);
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--atkinson-hyperlegible-next);
+	font-size: 1rem;
+}
+
+/* Form rows */
+
+table.tix_visa_letter_table td {
+	padding: 0.75rem 0;
+	border: 0;
+	background: transparent;
+	vertical-align: top;
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+/* Field labels */
+
+table.tix_visa_letter_table td.tix-left {
+	box-sizing: border-box;
+	width: 40%;
+	padding-right: 1.5rem;
+	text-align: left;
+	font-weight: 500;
+	overflow-wrap: anywhere;
+}
+
+table.tix_visa_letter_table td.tix-left label {
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+/* Field containers */
+
+table.tix_visa_letter_table td.tix-right {
+	box-sizing: border-box;
+	width: 60%;
+	text-align: left;
+}
+
+/* Text fields, date fields and textareas */
+
+table.tix_visa_letter_table input[type="text"],
+table.tix_visa_letter_table input[type="email"],
+table.tix_visa_letter_table input[type="date"],
+table.tix_visa_letter_table textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 48px;
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border: 1px solid color-mix(
+		in srgb,
+		var(--wp--preset--color--contrast) 45%,
+		transparent
+	);
+	border-radius: 12px;
+	background-color: color-mix(
+		in srgb,
+		var(--wp--preset--color--base) 30%,
+		white
+	);
+	color: var(--wp--preset--color--contrast);
+	font-family: inherit;
+	font-size: 16px;
+	line-height: 1.5;
+	box-shadow: none;
+}
+
+/* Native date fields */
+
+table.tix_visa_letter_table input[type="date"] {
+	color-scheme: light;
+}
+
+/* Home address textarea */
+
+table.tix_visa_letter_table textarea {
+	min-height: 120px;
+	resize: vertical;
+}
+
+/* Required field indicator */
+
+table.tix_visa_letter_table .tix-required-star {
+	color: #b84123;
+	font-weight: 700;
+	margin-left: 0.125rem;
+}
+
+/* Keyboard accessibility */
+
+table.tix_visa_letter_table input:focus-visible,
+table.tix_visa_letter_table textarea:focus-visible,
+#camptix-need-visa-letter:focus-visible {
+	outline: 2px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+/* ==========================================================================
+   CampTix - Responsive Visa Invitation Letter
+   ========================================================================== */
+
+@media (max-width: 700px) {
+
+	table.camptix-visa-letter-details.tix_visa_letter_table {
+		width: 100%;
+		padding: 1rem;
+		border-radius: 16px;
+	}
+
+	table.tix_visa_letter_table tbody,
+	table.tix_visa_letter_table tr {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+	}
+
+	table.tix_visa_letter_table td {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	table.tix_visa_letter_table td.tix-left {
+		width: 100%;
+		padding: 0.75rem 0 0.375rem;
+		font-weight: 600;
+	}
+
+	table.tix_visa_letter_table td.tix-right {
+		width: 100%;
+		padding: 0 0 0.75rem;
+	}
+
+	label[for="camptix-need-visa-letter"] {
+		font-size: 1rem;
+	}
+}
+
 /* Information icon */
 
 .tix-notice::before {
