@@ -1311,7 +1311,7 @@ form.contact-form .grunion-field {
 	padding: 0.875rem 1.25rem;
 	border: 2px solid color-mix(in srgb, var(--wp--preset--color--contrast) 25%, transparent);
 	border-radius: 999px;
-	background-color: var(--wp--preset--color--base);
+	background-color: #fffcf3;
 	color: var(--wp--preset--color--contrast);
 	font-family: var(--wp--preset--font-family--atkinson-hyperlegible-next);
 	font-size: var(--wp--preset--font-size--medium);
