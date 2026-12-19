@@ -1058,6 +1058,17 @@ header .wp-block-search:not(.wp-block-search__searchfield-hidden) .wp-block-sear
 	color: var(--wp--preset--color--base);
 }
 
+/* Center text and buttons on phones */
+@media (max-width: 781px) {
+	.wceu-center-mobile {
+		text-align: center;
+	}
+
+	.wceu-center-mobile .wp-block-buttons {
+		justify-content: center;
+	}
+}
+
 
 /* ---- Cookie notice (Jetpack "EU Cookie Law" widget) ----
    Jetpack puts text, <br> and the link loose in #eu-cookie-law, so no flex/grid:
