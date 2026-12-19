@@ -715,11 +715,12 @@ header .wp-block-search.wp-block-search__button-only.wp-block-search__searchfiel
     header .wp-block-navigation .wp-block-navigation__container > .wp-block-navigation-item:hover,
     header .wp-block-navigation .wp-block-navigation__container > .wp-block-navigation-item:has(> [aria-expanded="true"]) {
         background-color: var(--wp--preset--color--base-2);
+		color: var(--wp--preset--color--contrast);
     }
 
     header .wp-block-navigation .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
         padding: .5rem .875rem;
-        color: var(--wp--preset--color--contrast);
+        color: inherit;
         line-height: 1.5;
         text-decoration: none;
         white-space: nowrap;
@@ -738,7 +739,7 @@ header .wp-block-search.wp-block-search__button-only.wp-block-search__searchfiel
         margin: 0;
         padding: 0 .875rem 0 .25rem;
         background-color: transparent;
-        color: var(--wp--preset--color--contrast);
+        color: inherit;
         cursor: pointer;
     }
 
