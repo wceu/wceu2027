@@ -1045,6 +1045,19 @@ header .wp-block-search:not(.wp-block-search__searchfield-hidden) .wp-block-sear
 	overflow: visible;
 }
 
+/* Image caption over the photo, bottom left */
+.wceu-caption-over {
+	position: relative;
+}
+
+.wceu-caption-over figcaption {
+	position: absolute;
+	bottom: 1rem;
+	left: 1.5rem;
+	margin: 0;
+	color: var(--wp--preset--color--base);
+}
+
 
 /* ---- Cookie notice (Jetpack "EU Cookie Law" widget) ----
    Jetpack puts text, <br> and the link loose in #eu-cookie-law, so no flex/grid:
