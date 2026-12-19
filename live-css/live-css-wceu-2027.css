@@ -1069,6 +1069,103 @@ header .wp-block-search:not(.wp-block-search__searchfield-hidden) .wp-block-sear
 	}
 }
 
+/* ---- Previous / Next post cards ---- */
+.wceu-post-nav > .wp-block-group {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem;
+	align-items: stretch;
+	width: 100%;
+}
+
+.wceu-post-nav .wp-block-post-navigation-link {
+	position: relative;
+	box-sizing: border-box;
+	padding: 1.25rem 1.5rem;
+	border: 2px solid var(--wp--preset--color--contrast);
+	border-radius: 16px;
+}
+
+/* First or last post: keep the other card in its place */
+.wceu-post-nav .wp-block-post-navigation-link:empty {
+	visibility: hidden;
+}
+
+/* The whole card is the link */
+.wceu-post-nav .wp-block-post-navigation-link a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 14px;
+}
+
+.wceu-post-nav .wp-block-post-navigation-link:hover {
+	background-color: var(--wp--preset--color--base-2);
+}
+
+.wceu-post-nav .wp-block-post-navigation-link a:hover {
+	text-decoration: none;
+}
+
+.wceu-post-nav .wp-block-post-navigation-link a:focus-visible {
+	outline: 0;
+}
+
+.wceu-post-nav .wp-block-post-navigation-link:has(a:focus-visible) {
+	outline: 3px solid var(--wp--preset--color--accent);
+	outline-offset: 3px;
+}
+
+/* Label with its arrow */
+.wceu-post-nav [class*="__arrow-"] {
+	display: none;
+}
+
+.wceu-post-nav .post-navigation-link__label {
+	display: block;
+	margin-bottom: .25rem;
+	color: var(--wp--preset--color--accent-2);
+	font-size: .8125rem;
+	font-weight: 700;
+	letter-spacing: .04em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.wceu-post-nav .post-navigation-link-previous .post-navigation-link__label::before {
+	content: "← ";
+}
+
+.wceu-post-nav .post-navigation-link-next .post-navigation-link__label::after {
+	content: " →";
+}
+
+.wceu-post-nav .post-navigation-link__title {
+	display: block;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--bricolage-grotesque);
+	font-size: 1.625rem;
+	font-weight: 800;
+	letter-spacing: -.02em;
+	line-height: 1.2;
+}
+
+/* Phones: one under the other */
+@media (max-width: 599px) {
+	.wceu-post-nav > .wp-block-group {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+	}
+
+	.wceu-post-nav .wp-block-post-navigation-link:empty {
+		display: none;
+	}
+
+	.wceu-post-nav .post-navigation-link__title {
+		font-size: 1.25rem;
+	}
+}
+
 
 /* ---- Cookie notice (Jetpack "EU Cookie Law" widget) ----
    Jetpack puts text, <br> and the link loose in #eu-cookie-law, so no flex/grid:
