@@ -1165,6 +1165,13 @@ header .wp-block-search:not(.wp-block-search__searchfield-hidden) .wp-block-sear
 		font-size: 1.25rem;
 	}
 }
+/* ---- Post list: blue wave, bottom right ---- */
+.post-list-wave-bg {
+	background-image: url(/2027/files/2026/12/blue-wave-scaled.png);
+	background-position: 100% 100%;
+	background-repeat: no-repeat;
+	background-size: min(1099px, 76%) auto;
+}
 
 
 /* ---- Cookie notice (Jetpack "EU Cookie Law" widget) ----
